@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C1801SYQ · 机器人软件</title>
+  <meta name="description" content="我是 C1801SYQ。我为 ROS 开源项目贡献代码和文档，帮助开发者截取机器人运行记录、处理点云和核对 GPS 数据。">
+  <link rel="canonical" href="https://c1801syq.github.io/zh.html">
+  <link rel="alternate" hreflang="en" href="https://c1801syq.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://c1801syq.github.io/zh.html">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#work">跳至精选贡献</a>
+  <header>
+    <div class="brand"><img src="mark.svg" alt="" width="38" height="38">C1801SYQ</div>
+    <nav aria-label="主导航">
+      <a href="./" lang="en" hreflang="en">English</a>
+      <a href="https://github.com/C1801SYQ">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>机器人<em>软件</em></h1>
+        <p>我是 C1801SYQ。我为 ROS 开源项目贡献代码和文档，帮助开发者截取机器人运行记录、处理点云和核对 GPS 数据。</p>
+        <a class="jump" href="#work">查看我的贡献 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure>
+        <img src="scan.svg" alt="橙色的传感器轨迹穿过两座由青绿色点云组成的山丘。" width="680" height="490">
+        <figcaption>点云中的传感器轨迹 · 示意图</figcaption>
+      </figure>
+    </div>
+
+    <section id="work" tabindex="-1" aria-labelledby="work-title">
+      <h2 id="work-title">精选贡献</h2>
+      <article>
+        <div class="project">
+          <span>ROS 2 · 功能</span>
+          <strong>rqt_bag</strong>
+        </div>
+        <div>
+          <h3>只导出排查问题所需的片段</h3>
+          <p>一个问题可能只在某个话题上出现几秒钟。我为 rqt_bag 增加了按话题和时间段导出的功能，方便把复现问题所需的消息单独存成一个小包。</p>
+          <details>
+            <summary>验证方法</summary>
+            <p>我在回归测试中把两个话题写进 MCAP 文件，只导出其中一个，再读回文件，检查选定区间两端的消息是否都保留了。</p>
+          </details>
+        </div>
+        <a class="pr" href="https://github.com/ros-visualization/rqt_bag/pull/258">已合并 #258 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article>
+        <div class="project">
+          <span>ROS 2 · 修复</span>
+          <strong>perception_pcl</strong>
+        </div>
+        <div>
+          <h3>修复空点云的转换与拼接</h3>
+          <p>滤波可能移除所有点，留下格式仍然有效的空点云。我修复了 <code>pcl_conversions</code> 中的转换和拼接逻辑，避免访问空缓冲区的首字节。</p>
+          <details>
+            <summary>验证方法</summary>
+            <p>开启标准库断言后，旧代码在转换空点云和拼接两个空点云时都会触发断言。修复后的测试还确认了拼接非空点云时点的顺序保持不变。</p>
+          </details>
+        </div>
+        <a class="pr" href="https://github.com/ros-perception/perception_pcl/pull/563">已合并 #563 <span aria-hidden="true">↗</span></a>
+      </article>
+      <article>
+        <div class="project">
+          <span>ROS 1 · 文档</span>
+          <strong>nmea_navsat_driver</strong>
+        </div>
+        <div>
+          <h3>没有接收器也能核对 GPS 输出</h3>
+          <p>我更新了 ROS 1 驱动文档，补充了一个无需接收器的示例。发布测试日志里的一条 NMEA 语句，就能对照示例核对 <code>/fix</code> 中的纬度和坐标系名称。</p>
+          <details>
+            <summary>验证方法</summary>
+            <p>我用软件包自带的解析器和模拟的 ROS 接口检查了这条语句。回调输出的纬度为 48.77334778，坐标系名称为 <code>gps</code>，与示例一致。</p>
+          </details>
+        </div>
+        <a class="pr" href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">已合并 #201 <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/C1801SYQ">C1801SYQ 的 GitHub 主页 <span aria-hidden="true">↗</span></a>
+    <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
