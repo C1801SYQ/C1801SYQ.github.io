@@ -3,90 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C1801SYQ · Robotics software</title>
-  <meta name="description" content="I’m C1801SYQ. I contribute to open-source ROS tools for inspecting recordings, processing point clouds and checking GPS data.">
+  <title>C1801SYQ · Robotics, reinforcement learning and applied AI</title>
+  <meta name="description" content="I’m C1801SYQ. I build robot design tools, train G1, H2 and Go2 for locomotion, and prototype AI companions.">
   <link rel="canonical" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="en" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://c1801syq.github.io/zh.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="portfolio.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#work">Skip to contributions</a>
+  <a class="skip" href="#work">Skip to projects</a>
   <header>
-    <div class="brand"><img src="mark.svg" alt="" width="38" height="38">C1801SYQ</div>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>C1801SYQ</div>
     <nav aria-label="Main">
-      <a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <a class="nav-work" href="#work">Projects</a>
       <a href="https://github.com/C1801SYQ">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      <button id="theme" hidden aria-label="Dark mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
     </nav>
   </header>
-
   <main>
     <div class="intro">
-      <div>
-        <h1>Robotics <em>software</em></h1>
-        <p>I’m C1801SYQ. I contribute to open-source ROS tools for inspecting recordings, processing point clouds and checking GPS data.</p>
-        <a class="jump" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+      <div class="statement">
+        <div class="eyebrow">Reinforcement learning</div>
+        <h1>Robotics &amp;<br><em>applied AI.</em></h1>
+        <p>I’m C1801SYQ. I build robot design tools, train G1, H2 and Go2 for locomotion, and prototype AI companions.</p>
+        <a class="jump" href="#work">Explore projects <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
       </div>
-      <figure>
-        <img src="scan.svg" alt="An orange sensor path winds between two hills of teal points." width="680" height="490">
-        <figcaption>Sensor path through a point cloud · Illustration</figcaption>
+      <figure aria-label="Interactive robot arm illustration">
+        <svg class="machine" viewBox="0 0 684 512" role="group" aria-label="Two linked segments and a parallel gripper">
+          <use href="arm.svg#ground" aria-hidden="true"/>
+          <g transform="translate(235 343)">
+            <use class="foot" href="arm.svg#pedestal"/>
+            <g class="shoulder">
+              <use href="arm.svg#upper"/>
+              <g transform="translate(0 -253)">
+                <g class="elbow">
+                  <use href="arm.svg#forearm"/>
+                  <g transform="translate(337 0)">
+                    <g class="tool">
+                      <g transform="rotate(-21)">
+                        <path class="guides" d="M0 4V196M-68 111H68"/>
+                        <g class="gripper">
+                          <use href="arm.svg#palm"/>
+                          <use class="finger" href="arm.svg#jaw"/>
+                          <g transform="scale(-1 1)"><use class="finger" href="arm.svg#jaw"/></g>
+                        </g>
+                      </g>
+                      <use href="arm.svg#wrist"/>
+                      <g id="joint" aria-label="Arm extension" aria-describedby="tip">
+                        <circle class="target" r="42"/>
+                        <circle class="handle" r="26"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g transform="scale(.92)">
+                  <use href="arm.svg#bearing"/>
+                  <g transform="rotate(140)">
+                    <use class="guides" href="arm.svg#rail"/>
+                    <use class="cap" href="arm.svg#rotor"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <use href="arm.svg#bearing"/>
+            <g transform="rotate(174)">
+              <use class="guides" href="arm.svg#rail"/>
+              <use class="cap" href="arm.svg#rotor"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="static">Robot arm · Concept illustration</span>
+          <span id="tip" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>Drag the orange joint or use ← →</span>
+          <div class="controls" hidden>
+            <button id="explode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Exploded view</button>
+            <button id="reset"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset</button>
+          </div>
+        </figcaption>
       </figure>
     </div>
-
     <section id="work" tabindex="-1" aria-labelledby="work-title">
-      <h2 id="work-title">Selected contributions</h2>
-      <article>
-        <div class="project">
-          <span>ROS 2 · Feature</span>
-          <strong>rqt_bag</strong>
+      <div class="section-head">
+        <h2 id="work-title">Selected projects</h2>
+        <span aria-hidden="true">01 — 04</span>
+      </div>
+      <article class="featured">
+        <a class="visual" href="workbench.png" aria-label="View the full workbench screenshot">
+          <img src="workbench.png" width="2600" height="1500" alt="The actual 构型 workbench with dimensions on the left, a two-link arm in the middle and its parts on the right.">
+        </a>
+        <div class="copy">
+          <div class="category"><span>01</span> Offline design · 构型</div>
+          <h3>A robot design workbench</h3>
+          <p>Start with a description in Chinese. Change a link length, inspect the parts and assemble the arm in seven steps. Export the same design as STEP for CAD or URDF and SDF for simulation.</p>
+          <a class="repo" href="https://github.com/C1801SYQ/idea2">idea2 <span aria-hidden="true">↗</span></a>
         </div>
-        <div>
-          <h3>Export just the part of a recording you need</h3>
-          <p>A bug might show up on one topic for just a few seconds. I added an export option to rqt_bag so you can share just the topics and time range needed to reproduce it.</p>
-          <details>
-            <summary>How I checked it</summary>
-            <p>My regression test writes two topics to an MCAP file, exports one and reads it back. It checks that the first and last messages in the selected interval both survive the export.</p>
-          </details>
+      </article>
+      <article class="featured">
+        <div class="visual">
+          <img src="stride.svg" width="600" height="338" alt="Concept drawings of two bipedal humanoids, G1 and H2, and the quadruped Go2." loading="lazy">
+          <span class="legend">Illustration</span>
         </div>
-        <a class="pr" href="https://github.com/ros-visualization/rqt_bag/pull/258">Merged PR #258 <span aria-hidden="true">↗</span></a>
+        <div class="copy">
+          <div class="category"><span>02</span> Locomotion training</div>
+          <h3>G1, H2 &amp; Go2</h3>
+          <p>I train the G1 and H2 humanoids for bipedal motion and Go2 for quadrupedal locomotion. For G1, I adapted Zolkin1/robot_rl and fan-ziqi/rl_sar to train a 29-DOF running policy with reinforcement learning and test steering in MuJoCo.</p>
+          <a class="repo" href="https://github.com/C1801SYQ/g1_running">g1_running <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
       <article>
-        <div class="project">
-          <span>ROS 2 · Bug fix</span>
-          <strong>perception_pcl</strong>
+        <div class="visual">
+          <img src="companion.svg" width="600" height="338" alt="Concept illustration of sound and visual signals reaching a companion robot with a softly lit face." loading="lazy">
+          <span class="legend">Illustration</span>
         </div>
-        <div>
-          <h3>Handle a scan with zero points</h3>
-          <p>Filtering can leave a valid point cloud with no points. I fixed conversion and concatenation in <code>pcl_conversions</code> so neither operation tries to read the first byte of an empty buffer.</p>
-          <details>
-            <summary>How I checked it</summary>
-            <p>With standard library assertions enabled, converting an empty cloud and joining two empty clouds both failed before the fix. The new tests also check that joining nonempty clouds preserves point order.</p>
-          </details>
+        <div class="copy">
+          <div class="category"><span>03</span> AI companion · Research prototype</div>
+          <h3>Xiaoyu</h3>
+          <p>How can a robot respond without words? Xiaoyu combines voice, visual and environmental cues to control small gestures, from a slow pulse of light to a tilt of the head.</p>
+          <a class="repo" href="https://github.com/C1801SYQ/SoulCompanion-AI">SoulCompanion-AI <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="pr" href="https://github.com/ros-perception/perception_pcl/pull/563">Merged PR #563 <span aria-hidden="true">↗</span></a>
       </article>
       <article>
-        <div class="project">
-          <span>ROS 1 · Documentation</span>
-          <strong>nmea_navsat_driver</strong>
+        <div class="visual">
+          <img src="lane.svg" width="600" height="338" alt="Top-down diagram of a car following a curved path around a closed lane." loading="lazy">
+          <span class="legend">Illustration</span>
         </div>
-        <div>
-          <h3>Check GPS output without a receiver</h3>
-          <p>I updated the ROS 1 driver guide and added a worked example. Publish one NMEA sentence from the test log, then compare the latitude and frame ID on <code>/fix</code> with the expected values.</p>
-          <details>
-            <summary>How I checked it</summary>
-            <p>I checked the sentence with the package parser and ran the topic callback with mock ROS interfaces. The output matched the example, with latitude 48.77334778 and frame ID <code>gps</code>.</p>
-          </details>
+        <div class="copy">
+          <div class="category"><span>04</span> Driving simulation · highway-env</div>
+          <h3>When a lane closes</h3>
+          <p>I compare DQN and PPO in simulated traffic, then change the conditions. What happens when a lane closes or the car ahead brakes suddenly?</p>
+          <a class="repo" href="https://github.com/C1801SYQ/highway-lane-change">highway-lane-change <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="pr" href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">Merged PR #201 <span aria-hidden="true">↗</span></a>
       </article>
     </section>
+    <details>
+      <summary>ROS contributions</summary>
+      <ul>
+        <li><a href="https://github.com/ros-visualization/rqt_bag/pull/258">rqt_bag #258</a> Export by topic and time range</li>
+        <li><a href="https://github.com/ros-perception/perception_pcl/pull/563">perception_pcl #563</a> Handle empty point clouds</li>
+        <li><a href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">nmea_navsat_driver #201</a> Check GPS output without a receiver</li>
+      </ul>
+    </details>
   </main>
-
   <footer>
     <a href="https://github.com/C1801SYQ">C1801SYQ on GitHub <span aria-hidden="true">↗</span></a>
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>

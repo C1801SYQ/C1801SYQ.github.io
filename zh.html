@@ -3,90 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C1801SYQ · 机器人软件</title>
-  <meta name="description" content="我是 C1801SYQ。我为 ROS 开源项目贡献代码和文档，帮助开发者截取机器人运行记录、处理点云和核对 GPS 数据。">
+  <title>C1801SYQ · 机器人、强化学习与智能应用</title>
+  <meta name="description" content="我是 C1801SYQ。我开发机器人设计工具，做 G1、H2 人形机器人和 Go2 四足机器人的运动训练，也在探索智能陪伴。">
   <link rel="canonical" href="https://c1801syq.github.io/zh.html">
   <link rel="alternate" hreflang="en" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://c1801syq.github.io/zh.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="portfolio.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#work">跳至精选贡献</a>
+  <a class="skip" href="#work">跳至精选项目</a>
   <header>
-    <div class="brand"><img src="mark.svg" alt="" width="38" height="38">C1801SYQ</div>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>C1801SYQ</div>
     <nav aria-label="主导航">
-      <a href="./" lang="en" hreflang="en">English</a>
+      <a class="nav-work" href="#work">项目</a>
       <a href="https://github.com/C1801SYQ">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="language" href="./" lang="en" hreflang="en">EN</a>
+      <button id="theme" hidden aria-label="深色模式">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
     </nav>
   </header>
-
   <main>
     <div class="intro">
-      <div>
-        <h1>机器人<em>软件</em></h1>
-        <p>我是 C1801SYQ。我为 ROS 开源项目贡献代码和文档，帮助开发者截取机器人运行记录、处理点云和核对 GPS 数据。</p>
-        <a class="jump" href="#work">查看我的贡献 <span aria-hidden="true">↓</span></a>
+      <div class="statement">
+        <div class="eyebrow">强化学习</div>
+        <h1>机器人与<br><em>智能应用</em></h1>
+        <p>我是 C1801SYQ。我开发机器人设计工具，做 G1、H2 人形机器人和 Go2 四足机器人的运动训练，也在探索智能陪伴。</p>
+        <a class="jump" href="#work">查看项目 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
       </div>
-      <figure>
-        <img src="scan.svg" alt="橙色的传感器轨迹穿过两座由青绿色点云组成的山丘。" width="680" height="490">
-        <figcaption>点云中的传感器轨迹 · 示意图</figcaption>
+      <figure aria-label="机械臂交互示意图">
+        <svg class="machine" viewBox="0 0 684 512" role="group" aria-label="两段连杆与平行夹爪">
+          <use href="arm.svg#ground" aria-hidden="true"/>
+          <g transform="translate(235 343)">
+            <use class="foot" href="arm.svg#pedestal"/>
+            <g class="shoulder">
+              <use href="arm.svg#upper"/>
+              <g transform="translate(0 -253)">
+                <g class="elbow">
+                  <use href="arm.svg#forearm"/>
+                  <g transform="translate(337 0)">
+                    <g class="tool">
+                      <g transform="rotate(-21)">
+                        <path class="guides" d="M0 4V196M-68 111H68"/>
+                        <g class="gripper">
+                          <use href="arm.svg#palm"/>
+                          <use class="finger" href="arm.svg#jaw"/>
+                          <g transform="scale(-1 1)"><use class="finger" href="arm.svg#jaw"/></g>
+                        </g>
+                      </g>
+                      <use href="arm.svg#wrist"/>
+                      <g id="joint" aria-label="机械臂伸展程度" aria-describedby="tip">
+                        <circle class="target" r="42"/>
+                        <circle class="handle" r="26"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                <g transform="scale(.92)">
+                  <use href="arm.svg#bearing"/>
+                  <g transform="rotate(140)">
+                    <use class="guides" href="arm.svg#rail"/>
+                    <use class="cap" href="arm.svg#rotor"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <use href="arm.svg#bearing"/>
+            <g transform="rotate(174)">
+              <use class="guides" href="arm.svg#rail"/>
+              <use class="cap" href="arm.svg#rotor"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="static">机械臂 · 结构示意图</span>
+          <span id="tip" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>横拖橙色关节或按 ← →</span>
+          <div class="controls" hidden>
+            <button id="explode" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>分解视图</button>
+            <button id="reset"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>复位</button>
+          </div>
+        </figcaption>
       </figure>
     </div>
-
     <section id="work" tabindex="-1" aria-labelledby="work-title">
-      <h2 id="work-title">精选贡献</h2>
-      <article>
-        <div class="project">
-          <span>ROS 2 · 功能</span>
-          <strong>rqt_bag</strong>
+      <div class="section-head">
+        <h2 id="work-title">精选项目</h2>
+        <span aria-hidden="true">01 — 04</span>
+      </div>
+      <article class="featured">
+        <a class="visual" href="workbench.png" aria-label="打开工作台原图">
+          <img src="workbench.png" width="2600" height="1500" alt="构型实际界面，左侧为尺寸参数，中间为二连杆机械臂，右侧为零件清单。">
+        </a>
+        <div class="copy">
+          <div class="category"><span>01</span> 离线机器人设计工作台</div>
+          <h3>构型</h3>
+          <p>用中文描述一台机械臂，改一改连杆长度，就能检查零件、分七步装好整机。同一套参数可以导出 STEP 工程模型，也可以生成仿真用的 URDF 和 SDF。</p>
+          <a class="repo" href="https://github.com/C1801SYQ/idea2">idea2 <span aria-hidden="true">↗</span></a>
         </div>
-        <div>
-          <h3>只导出排查问题所需的片段</h3>
-          <p>一个问题可能只在某个话题上出现几秒钟。我为 rqt_bag 增加了按话题和时间段导出的功能，方便把复现问题所需的消息单独存成一个小包。</p>
-          <details>
-            <summary>验证方法</summary>
-            <p>我在回归测试中把两个话题写进 MCAP 文件，只导出其中一个，再读回文件，检查选定区间两端的消息是否都保留了。</p>
-          </details>
+      </article>
+      <article class="featured">
+        <div class="visual">
+          <img src="stride.svg" width="600" height="338" alt="示意图，G1 和 H2 以双足运动，Go2 以四足运动。" loading="lazy">
+          <span class="legend">示意图</span>
         </div>
-        <a class="pr" href="https://github.com/ros-visualization/rqt_bag/pull/258">已合并 #258 <span aria-hidden="true">↗</span></a>
+        <div class="copy">
+          <div class="category"><span>02</span> 机器人运动训练</div>
+          <h3>G1、H2 与 Go2</h3>
+          <p>我做 G1、H2 人形机器人的双足运动训练，也做 Go2 的四足运动训练。G1 跑步项目基于 Zolkin1/robot_rl 和 fan-ziqi/rl_sar 改编，用强化学习训练 29 自由度跑步策略，在 MuJoCo 仿真中测试航向修正。</p>
+          <a class="repo" href="https://github.com/C1801SYQ/g1_running">g1_running <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
       <article>
-        <div class="project">
-          <span>ROS 2 · 修复</span>
-          <strong>perception_pcl</strong>
+        <div class="visual">
+          <img src="companion.svg" width="600" height="338" alt="概念图，声音与视觉信号汇入带有柔光面板的陪伴机器人。" loading="lazy">
+          <span class="legend">示意图</span>
         </div>
-        <div>
-          <h3>修复空点云的转换与拼接</h3>
-          <p>滤波可能移除所有点，留下格式仍然有效的空点云。我修复了 <code>pcl_conversions</code> 中的转换和拼接逻辑，避免访问空缓冲区的首字节。</p>
-          <details>
-            <summary>验证方法</summary>
-            <p>开启标准库断言后，旧代码在转换空点云和拼接两个空点云时都会触发断言。修复后的测试还确认了拼接非空点云时点的顺序保持不变。</p>
-          </details>
+        <div class="copy">
+          <div class="category"><span>03</span> 陪伴机器人 · 研究原型</div>
+          <h3>小予</h3>
+          <p>机器人不说话，能怎样回应人？小予把声音、视觉和环境信号结合起来，用呼吸灯的明暗和轻微的歪头动作表达反馈。</p>
+          <a class="repo" href="https://github.com/C1801SYQ/SoulCompanion-AI">SoulCompanion-AI <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="pr" href="https://github.com/ros-perception/perception_pcl/pull/563">已合并 #563 <span aria-hidden="true">↗</span></a>
       </article>
       <article>
-        <div class="project">
-          <span>ROS 1 · 文档</span>
-          <strong>nmea_navsat_driver</strong>
+        <div class="visual">
+          <img src="lane.svg" width="600" height="338" alt="俯视示意图，车辆沿弧线绕开封闭车道。" loading="lazy">
+          <span class="legend">示意图</span>
         </div>
-        <div>
-          <h3>没有接收器也能核对 GPS 输出</h3>
-          <p>我更新了 ROS 1 驱动文档，补充了一个无需接收器的示例。发布测试日志里的一条 NMEA 语句，就能对照示例核对 <code>/fix</code> 中的纬度和坐标系名称。</p>
-          <details>
-            <summary>验证方法</summary>
-            <p>我用软件包自带的解析器和模拟的 ROS 接口检查了这条语句。回调输出的纬度为 48.77334778，坐标系名称为 <code>gps</code>，与示例一致。</p>
-          </details>
+        <div class="copy">
+          <div class="category"><span>04</span> 驾驶仿真 · highway-env</div>
+          <h3>高速公路变道决策</h3>
+          <p>我用 DQN 和 PPO 训练变道策略，再把它们放进训练时没遇过的场景，对比车道封闭、前车急刹时的决策。</p>
+          <a class="repo" href="https://github.com/C1801SYQ/highway-lane-change">highway-lane-change <span aria-hidden="true">↗</span></a>
         </div>
-        <a class="pr" href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">已合并 #201 <span aria-hidden="true">↗</span></a>
       </article>
     </section>
+    <details>
+      <summary>ROS 开源贡献</summary>
+      <ul>
+        <li><a href="https://github.com/ros-visualization/rqt_bag/pull/258">rqt_bag #258</a> 按话题和时间段导出记录</li>
+        <li><a href="https://github.com/ros-perception/perception_pcl/pull/563">perception_pcl #563</a> 处理空点云转换与拼接</li>
+        <li><a href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">nmea_navsat_driver #201</a> 无需接收器即可核对 GPS 输出</li>
+      </ul>
+    </details>
   </main>
-
   <footer>
     <a href="https://github.com/C1801SYQ">C1801SYQ 的 GitHub 主页 <span aria-hidden="true">↗</span></a>
-    <a href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
+    <a href="#top">返回顶部 ↑</a>
   </footer>
 </body>
 </html>
