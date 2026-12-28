@@ -1,89 +1,117 @@
-const theme = document.querySelector('#theme')
-const systemTheme = matchMedia('(prefers-color-scheme: dark)')
 const root = document.documentElement
+const theme = document.querySelector('#theme')
+const motion = document.querySelector('#motion')
+const dark = matchMedia('(prefers-color-scheme: dark)')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
-function syncTheme() {
-  const dark = root.style.colorScheme ? root.style.colorScheme === 'dark' : systemTheme.matches
-  theme.setAttribute('aria-pressed', String(dark))
-}
-
-try {
-  const saved = localStorage.getItem('portfolio-theme')
-  if (saved === 'light' || saved === 'dark') root.style.colorScheme = saved
-} catch {
-  // System colors still work when browser storage is disabled.
-}
-syncTheme()
-theme.hidden = false
-systemTheme.addEventListener('change', syncTheme)
-theme.addEventListener('click', () => {
-  root.style.colorScheme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark'
-  syncTheme()
+function saved(key) {
   try {
-    localStorage.setItem('portfolio-theme', root.style.colorScheme)
+    return localStorage.getItem(key)
   } catch {
-    // Keep the choice for this page only.
+    return null
   }
-})
-
-const arm = document.querySelector('.machine')
-const joint = document.querySelector('#joint')
-const explode = document.querySelector('#explode')
-const initial = 35
-let extension = initial
-let drag
-
-function pose(value) {
-  extension = Math.round(Math.max(0, Math.min(100, value)))
-  // Angles in the page plane. The wrist compensates to keep the jaws level.
-  arm.style.setProperty('--shoulder', `${-35 + extension * .31}deg`)
-  arm.style.setProperty('--arm', `${22 - extension * .2}deg`)
-  joint.setAttribute('aria-valuenow', String(extension))
-  joint.setAttribute('aria-valuetext', extension + '%')
 }
 
-function separate(active) {
-  arm.classList.toggle('separated', active)
-  explode.setAttribute('aria-pressed', String(active))
+function remember(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // The current page still works when storage is disabled.
+  }
 }
 
-joint.setAttribute('role', 'slider')
-joint.setAttribute('tabindex', '0')
-pose(initial)
-joint.addEventListener('keydown', event => {
-  const values = {
-    ArrowRight: extension + 5, ArrowUp: extension + 5,
-    ArrowLeft: extension - 5, ArrowDown: extension - 5,
-    Home: 0, End: 100
+function showTheme() {
+  const name = preference || (dark.matches ? 'dark' : 'light')
+  root.dataset.theme = name
+  theme.setAttribute('aria-pressed', String(name === 'dark'))
+}
+
+let preference = saved('portfolio-theme')
+if (preference !== 'dark' && preference !== 'light') preference = null
+theme.addEventListener('click', () => {
+  preference = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark'
+  showTheme()
+  remember('portfolio-theme', preference)
+})
+dark.addEventListener('change', showTheme)
+showTheme()
+theme.hidden = false
+
+let still = saved('portfolio-static') === 'true'
+function showMotion() {
+  motion.hidden = reduced.matches
+  motion.setAttribute('aria-pressed', String(still))
+  root.classList.toggle('moving', !still && !reduced.matches)
+}
+motion.addEventListener('click', () => {
+  still = !still
+  showMotion()
+  remember('portfolio-static', String(still))
+})
+reduced.addEventListener('change', showMotion)
+showMotion()
+
+const chapters = document.querySelectorAll('nav a')
+const projects = document.querySelector('#work')
+let activeChapter
+function markChapter() {
+  const halfway = projects.getBoundingClientRect().top <= window.innerHeight / 2
+  const next = halfway ? '#work' : '#about'
+  if (activeChapter === next) return
+  activeChapter = next
+  for (const link of chapters) {
+    if (link.hash === next) link.setAttribute('aria-current', 'location')
+    else link.removeAttribute('aria-current')
   }
-  if (!Object.hasOwn(values, event.key)) return
-  event.preventDefault()
-  pose(values[event.key])
-})
+}
+window.addEventListener('scroll', markChapter, { passive: true })
+window.addEventListener('resize', markChapter)
+markChapter()
 
-joint.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0 || drag) return
-  joint.setPointerCapture(event.pointerId)
-  drag = { id: event.pointerId, x: event.clientX, value: extension }
-  arm.classList.add('dragging')
-})
-joint.addEventListener('pointermove', event => {
-  if (event.pointerId !== drag?.id) return
-  // The wrist travels about 160 units across the 684-unit drawing.
-  const travel = arm.getBoundingClientRect().width * 160 / 684
-  pose(drag.value + 100 * (event.clientX - drag.x) / travel)
-})
-joint.addEventListener('lostpointercapture', event => {
-  if (event.pointerId !== drag?.id) return
-  drag = null
-  arm.classList.remove('dragging')
-})
+const viewer = document.querySelector('dialog')
+const original = viewer.querySelector('#original')
+const stage = viewer.querySelector('.stage')
+const caption = viewer.querySelector('#caption')
 
-explode.addEventListener('click', () => separate(!arm.classList.contains('separated')))
-document.querySelector('#reset').addEventListener('click', () => {
-  pose(initial)
-  separate(false)
+// Keep ordinary links for new tabs and browsers without a modal viewer.
+function plainClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+}
+
+for (const figure of document.querySelectorAll('.project figure')) {
+  const image = figure.querySelector('img')
+  const links = figure.querySelectorAll('.enlarge, .zoom')
+  const choices = figure.querySelectorAll('.choices a')
+  const status = figure.querySelector('[role="status"]')
+
+  for (const choice of choices) {
+    choice.addEventListener('click', event => {
+      if (!plainClick(event)) return
+      event.preventDefault()
+      for (const other of choices) other.removeAttribute('aria-current')
+      choice.setAttribute('aria-current', 'true')
+      image.src = choice.href
+      image.alt = choice.dataset.alt
+      for (const link of links) link.href = choice.href
+      status.textContent = image.alt
+    })
+  }
+
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      if (!plainClick(event) || !viewer.showModal) return
+      event.preventDefault()
+      const preview = new Image()
+      preview.alt = ''
+      preview.src = image.src
+      stage.replaceChildren(preview)
+      original.href = image.src
+      caption.textContent = image.alt
+      viewer.showModal()
+    })
+  }
+}
+
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close()
 })
-document.querySelector('.static').hidden = true
-document.querySelector('.controls').hidden = false
-document.querySelector('#tip').hidden = false
