@@ -4,26 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C1801SYQ · 机器人设计与运动控制</title>
-  <meta name="description" content="我做机器人设计工具，也研究 G1、H2 与 Go2 的运动训练。这里收录我在机器人、强化学习与智能应用方面的项目。">
+  <meta name="description" content="我做机器人设计工具，也研究 G1、H2 与 Go2 的运动训练。这里有构型工作台、小予陪伴机器人原型和驾驶仿真项目。">
   <link rel="canonical" href="https://c1801syq.github.io/zh.html">
   <link rel="alternate" hreflang="en" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://c1801syq.github.io/zh.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="portfolio.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="portfolio.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">跳至项目</a>
   <header>
-    <a class="brand" href="#about"><span aria-hidden="true"></span>C1801SYQ</a>
+    <a class="brand" href="#about" aria-label="C1801SYQ"><span aria-hidden="true"></span></a>
     <nav aria-label="章节">
-      <a href="#about" aria-current="location"><small>01</small>关于我</a>
-      <a href="#work"><small>02</small>项目</a>
+      <a href="#about" aria-current="location">关于我</a>
+      <a href="#work">项目</a>
     </nav>
     <div class="tools">
       <a href="https://github.com/C1801SYQ">GitHub ↗</a>
       <a class="language" href="./" lang="en" hreflang="en">EN</a>
       <button hidden id="theme" type="button" aria-label="深色模式" title="切换主题"><span></span></button>
+      <button id="motion" hidden type="button" aria-pressed="false" aria-label="静态浏览" title="静态浏览"><span></span></button>
     </div>
   </header>
   <main>
@@ -32,20 +33,17 @@
         <img src="media/canadarm.jpg" width="4928" height="3280" fetchpriority="high" alt="NASA 拍摄的地球上空的空间站机械臂 Canadarm2">
       </div>
       <div class="intro">
-        <p class="kicker">机器人与强化学习</p>
         <h1 id="title">C1801SYQ</h1>
-        <p class="bio">我做机器人设计工具，也研究运动控制。我很好奇，改动一个关节，机器人的步态会怎么变？</p>
+        <div class="focus">
+          <p class="kicker">机器人与强化学习</p>
+          <p class="bio">我做机器人设计工具，也研究运动控制。改动一个关节，机器人的步态会怎么变？</p>
+        </div>
         <a class="discover" href="#work">浏览项目 <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="strip">
-        <button id="motion" hidden type="button" aria-pressed="false">
-          <span aria-hidden="true"></span>静态浏览
-        </button>
-        <a class="photo" href="https://commons.wikimedia.org/wiki/File:ISS-44_Canadarm2.jpg">
-          <span>参考照片 · Canadarm2</span>
-          <span>NASA · ISS044-E-098918 ↗</span>
-        </a>
-      </div>
+      <a class="photo" href="https://commons.wikimedia.org/wiki/File:ISS-44_Canadarm2.jpg">
+        <span>参考照片 · Canadarm2</span>
+        <span>NASA · ISS044-E-098918 ↗</span>
+      </a>
     </section>
 
     <section id="work" tabindex="-1" aria-labelledby="work-title">
@@ -56,9 +54,8 @@
       <div class="entries">
         <details class="entry" id="idea2">
           <summary>
-            <span class="serial" aria-hidden="true">01</span>
             <span class="name">构型</span>
-            <span class="field">机器人设计</span>
+            <span class="field">参数化建模与装配</span>
             <span class="cross" aria-hidden="true"></span>
           </summary>
           <div class="project">
@@ -85,7 +82,6 @@
         </details>
         <details class="entry" id="g1_running">
           <summary>
-            <span class="serial" aria-hidden="true">02</span>
             <span class="name">G1、H2 与 Go2</span>
             <span class="field">运动训练</span>
             <span class="cross" aria-hidden="true"></span>
@@ -114,9 +110,8 @@
         </details>
         <details class="entry" id="SoulCompanion-AI">
           <summary>
-            <span class="serial" aria-hidden="true">03</span>
             <span class="name">小予</span>
-            <span class="field">智能陪伴原型</span>
+            <span class="field">语音与手势交互</span>
             <span class="cross" aria-hidden="true"></span>
           </summary>
           <div class="project">
@@ -137,7 +132,6 @@
         </details>
         <details class="entry" id="highway-lane-change">
           <summary>
-            <span class="serial" aria-hidden="true">04</span>
             <span class="name">高速变道</span>
             <span class="field">驾驶仿真</span>
             <span class="cross" aria-hidden="true"></span>
@@ -177,7 +171,7 @@
       <button autofocus>关闭 ×</button>
     </form>
     <div class="stage"></div>
-    <p id="caption"></p>
+    <p id="caption" aria-live="polite"></p>
   </dialog>
 </body>
 </html>

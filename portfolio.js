@@ -78,24 +78,63 @@ function plainClick(event) {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 }
 
+// Fade the previous capture only once the new one has loaded.
+function switchImage(image, src) {
+  if (image.src === src) return
+  image.parentElement.querySelector('.previous')?.remove()
+  const previous = image.cloneNode()
+  previous.className = 'previous'
+  previous.alt = ''
+  previous.loading = 'eager'
+  image.onload = () => {
+    if (!root.classList.contains('moving') || !image.isConnected) return
+    image.after(previous)
+    const fade = previous.animate({ opacity: [1, 0] }, { duration: 280, easing: 'ease-out' })
+    fade.onfinish = () => previous.remove()
+  }
+  image.src = src
+}
+
 for (const figure of document.querySelectorAll('.project figure')) {
   const image = figure.querySelector('img')
   const links = figure.querySelectorAll('.enlarge, .zoom')
-  const choices = figure.querySelectorAll('.choices a')
+  const picker = figure.querySelector('.choices')
+  const choices = Array.from(figure.querySelectorAll('.choices a'))
   const status = figure.querySelector('[role="status"]')
+
+  function select(choice) {
+    for (const other of choices) other.removeAttribute('aria-current')
+    choice.setAttribute('aria-current', 'true')
+    switchImage(image, choice.href)
+    image.alt = choice.dataset.alt
+    for (const link of links) link.href = choice.href
+    status.textContent = image.alt
+    if (viewer.open) {
+      switchImage(stage.firstElementChild, choice.href)
+      original.href = choice.href
+      caption.textContent = image.alt
+    }
+  }
+
+  function step(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    const current = choices.findIndex(link => link.hasAttribute('aria-current'))
+    const direction = event.key === 'ArrowLeft' ? -1 : 1
+    const next = choices[(current + direction + choices.length) % choices.length]
+    next.focus({ preventScroll: true })
+    select(next)
+  }
 
   for (const choice of choices) {
     choice.addEventListener('click', event => {
       if (!plainClick(event)) return
       event.preventDefault()
-      for (const other of choices) other.removeAttribute('aria-current')
-      choice.setAttribute('aria-current', 'true')
-      image.src = choice.href
-      image.alt = choice.dataset.alt
-      for (const link of links) link.href = choice.href
-      status.textContent = image.alt
+      select(choice)
     })
   }
+  if (picker) figure.addEventListener('keydown', step)
 
   for (const link of links) {
     link.addEventListener('click', event => {
@@ -107,6 +146,15 @@ for (const figure of document.querySelectorAll('.project figure')) {
       stage.replaceChildren(preview)
       original.href = image.src
       caption.textContent = image.alt
+      // Reuse the same controls so the selected view survives closing the dialog.
+      if (picker) {
+        stage.after(picker)
+        viewer.addEventListener('keydown', step)
+        viewer.addEventListener('close', () => {
+          viewer.removeEventListener('keydown', step)
+          status.before(picker)
+        }, { once: true })
+      }
       viewer.showModal()
     })
   }

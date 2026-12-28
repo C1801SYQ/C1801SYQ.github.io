@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <style>
-    path { stroke: #076864 }
-    @media (prefers-color-scheme: dark) { path { stroke: #68d5c6 } }
+    path { stroke: #17467b }
+    @media (prefers-color-scheme: dark) { path { stroke: #b0e3ff } }
   </style>
   <path fill="none" stroke-width="4.4" stroke-linecap="round"
     d="M39.6 12.7a19.25 19.25 0 1 0 0 22.6M33.4 17.1a11.65 11.65 0 1 0 0 13.8"/>
-  <circle cx="24" cy="24" r="4.5" fill="#e26431"/>
-  <circle cx="42.5" cy="24" r="2.75" fill="#e26431"/>
+  <circle cx="24" cy="24" r="4.5" fill="#3599d9"/>
+  <circle cx="42.5" cy="24" r="2.75" fill="#3599d9"/>
 </svg>
