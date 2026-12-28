@@ -42,19 +42,29 @@ motionToggle?.addEventListener('click', () => {
 })
 reduced.addEventListener('change', autoMotion)
 
-function closeMenu() {
+let menuReturnFocus = null
+function closeMenu(restoreFocus = false) {
   if (!chapterNav || !menuToggle) return
+  const wasOpen = chapterNav.classList.contains('is-open')
   chapterNav.classList.remove('is-open')
   menuToggle.setAttribute('aria-expanded', 'false')
   menuToggle.setAttribute('aria-label', document.documentElement.lang === 'zh-Hans' ? '打开菜单' : 'Open menu')
+  if (restoreFocus && wasOpen && menuReturnFocus && typeof menuReturnFocus.focus === 'function') menuReturnFocus.focus()
 }
 menuToggle?.addEventListener('click', () => {
-  const open = chapterNav.classList.toggle('is-open')
-  menuToggle.setAttribute('aria-expanded', String(open))
-  menuToggle.setAttribute('aria-label', open ? (document.documentElement.lang === 'zh-Hans' ? '关闭菜单' : 'Close menu') : (document.documentElement.lang === 'zh-Hans' ? '打开菜单' : 'Open menu'))
+  const open = !chapterNav.classList.contains('is-open')
+  if (open) {
+    menuReturnFocus = menuToggle
+    chapterNav.classList.add('is-open')
+    menuToggle.setAttribute('aria-expanded', 'true')
+    menuToggle.setAttribute('aria-label', document.documentElement.lang === 'zh-Hans' ? '关闭菜单' : 'Close menu')
+    chapterNav.querySelector('a')?.focus()
+  } else {
+    closeMenu(true)
+  }
 })
-chapterNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu))
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu() })
+chapterNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu(true)))
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(true) })
 
 const chapters = Array.from(document.querySelectorAll('.chapter-nav a'))
 const chapterSections = chapters.map(link => document.querySelector(link.hash)).filter(Boolean)
@@ -83,7 +93,7 @@ if ('IntersectionObserver' in window) {
   window.addEventListener('resize', update)
   update()
 }
-markChapter('#about')
+markChapter(chapters.some(link => link.hash === location.hash) ? location.hash : '#about')
 
 const viewer = document.querySelector('dialog')
 const original = viewer?.querySelector('#original')
