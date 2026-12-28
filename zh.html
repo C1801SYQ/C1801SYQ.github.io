@@ -1,177 +1,69 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C1801SYQ · 机器人设计与运动控制</title>
-  <meta name="description" content="我做机器人设计工具，也研究 G1、H2 与 Go2 的运动训练。这里有构型工作台、小予陪伴机器人原型和驾驶仿真项目。">
+  <title>C1801SYQ · 机器人与运动控制</title>
+  <meta name="description" content="C1801SYQ 构建设计机器人工具，研究 G1、H2 与 Go2 的运动控制，并展示真实项目视频与开源工作。">
   <link rel="canonical" href="https://c1801syq.github.io/zh.html">
   <link rel="alternate" hreflang="en" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://c1801syq.github.io/zh.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="portfolio.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="portfolio.js?v=8" defer></script>
 </head>
 <body>
-  <a class="skip" href="#work">跳至项目</a>
-  <header>
-    <a class="brand" href="#about" aria-label="C1801SYQ"><span aria-hidden="true"></span></a>
-    <nav aria-label="章节">
-      <a href="#about" aria-current="location">关于我</a>
-      <a href="#work">项目</a>
+  <a class="skip" href="#work">跳到项目</a>
+  <header class="site-header">
+    <a class="brand" href="#about" aria-label="C1801SYQ"><span aria-hidden="true"></span><b>C1801SYQ</b></a>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="章节索引">
+      <p class="nav-label"><span>INDEX</span><span>01—04</span></p>
+      <a href="#about" aria-current="location"><span>01</span><strong>关于</strong></a>
+      <a href="#work"><span>02</span><strong>工作</strong></a>
+      <a href="#motion"><span>03</span><strong>运动 / 视频</strong></a>
+      <a href="#notes"><span>04</span><strong>笔记 / 联系</strong></a>
     </nav>
     <div class="tools">
       <a href="https://github.com/C1801SYQ">GitHub ↗</a>
       <a class="language" href="./" lang="en" hreflang="en">EN</a>
-      <button hidden id="theme" type="button" aria-label="深色模式" title="切换主题"><span></span></button>
-      <button id="motion" hidden type="button" aria-pressed="false" aria-label="静态浏览" title="静态浏览"><span></span></button>
+      <button id="theme" type="button" aria-label="深色模式" title="切换主题"><span></span></button>
+      <button id="motion-toggle" type="button" aria-pressed="false" aria-label="静态视图" title="减少动效"><span></span></button>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav" aria-label="打开菜单">菜单</button>
     </div>
   </header>
+
   <main>
-    <section id="about" aria-labelledby="title">
-      <div class="still">
-        <img src="media/canadarm.jpg" width="4928" height="3280" fetchpriority="high" alt="NASA 拍摄的地球上空的空间站机械臂 Canadarm2">
+    <section id="about" class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">01 / 关于 · 机器人与强化学习</p>
+        <h1 id="title">让运动，<br><em>清晰可见。</em></h1>
+        <p class="bio">我构建设计机器人工具，也研究运动控制。改变一个关节，机器人的步态会怎样变化？</p>
+        <div class="hero-links"><a class="button-link" href="#work">查看工作 <span aria-hidden="true">↓</span></a><span class="availability">G1 · H2 · Go2</span></div>
+      <div class="ambient-control"><span class="ambient-label"><span class="ambient-dot" aria-hidden="true"></span><span>剧场氛围音乐 · 25 秒</span></span><audio controls loop preload="metadata" aria-label="播放剧场氛围音乐"><source src="media/stage-ambience.mp3" type="audio/mpeg"><p>音频无法播放。<a href="media/stage-ambience.mp3">打开氛围音乐</a>。</p></audio></div>
       </div>
-      <div class="intro">
-        <h1 id="title">C1801SYQ</h1>
-        <div class="focus">
-          <p class="kicker">机器人与强化学习</p>
-          <p class="bio">我做机器人设计工具，也研究运动控制。改动一个关节，机器人的步态会怎么变？</p>
-        </div>
-        <a class="discover" href="#work">浏览项目 <span aria-hidden="true">↓</span></a>
-      </div>
-      <a class="photo" href="https://commons.wikimedia.org/wiki/File:ISS-44_Canadarm2.jpg">
-        <span>参考照片 · Canadarm2</span>
-        <span>NASA · ISS044-E-098918 ↗</span>
-      </a>
+      <figure class="hero-media">
+        <div class="media-topline"><span>01 / 运动记录</span><span>仿真</span></div>
+        <video class="hero-video" controls muted playsinline preload="metadata" poster="media/motion-simulation-poster.jpg" aria-label="展示平地行走与上楼梯的人形机器人仿真"><source src="media/motion-simulation.mp4" type="video/mp4"><p>视频无法播放。<a href="media/motion-simulation.mp4">打开运动记录</a>。</p></video>
+        <figcaption><span>人形机器人运动研究 · 仿真</span><span>45.16 秒 · 1280 × 720</span></figcaption>
+      </figure>
     </section>
 
-    <section id="work" tabindex="-1" aria-labelledby="work-title">
-      <div class="index">
-        <h2 id="work-title">项目索引</h2>
-        <p>展开查看图片与源码。</p>
-      </div>
+    <section id="work" class="section work-section" tabindex="-1" aria-labelledby="work-title">
+      <div class="section-head"><p class="eyebrow">02 / 工作</p><div><h2 id="work-title">精选工作</h2><p>让机器人行为更容易被检查的工具、策略与原型。</p></div></div>
       <div class="entries">
-        <details class="entry" id="idea2">
-          <summary>
-            <span class="name">构型</span>
-            <span class="field">参数化建模与装配</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
-          <div class="project">
-            <div class="notes">
-              <p>我做了一个离线工作台，把中文描述转成参数化机器人模型。可以调节连杆长度，分七步装好机械臂，再导出 STEP、URDF 或 SDF。</p>
-              <a href="https://github.com/C1801SYQ/idea2" class="text-link">idea2 ↗</a>
-              <p class="credit">工作台截图 · <a href="https://github.com/C1801SYQ/idea2/tree/2210fa865d71c7a9e6d6e25d5b323d12a8477e6c/examples">图源</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="workbench.png">
-                <img src="workbench.png" width="2592" height="1500" alt="构型工作台中的二连杆机械臂总装、关节尺寸和零件清单" loading="lazy">
-              </a>
-              <figcaption>
-                <span class="choices">
-                  <a href="workbench.png" data-alt="构型工作台中的二连杆机械臂总装、关节尺寸和零件清单" aria-current="true">总装</a>
-                  <a href="media/bent.png" data-alt="构型工作台中弯曲的二连杆机械臂">弯曲姿态</a>
-                  <a href="media/exploded.png" data-alt="构型工作台中的机械臂零件分解视图">分解视图</a>
-                </span>
-                <span class="sr-only" role="status"></span>
-                <a class="zoom" href="workbench.png">放大查看 ⤢</a>
-              </figcaption>
-            </figure>
-          </div>
-        </details>
-        <details class="entry" id="g1_running">
-          <summary>
-            <span class="name">G1、H2 与 Go2</span>
-            <span class="field">运动训练</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
-          <div class="project">
-            <div class="notes">
-              <p>我做 G1、H2 人形机器人的双足运动训练，也做 Go2 四足机器人的运动训练。在 G1 项目里，我基于 Zolkin1/robot_rl 和 fan-ziqi/rl_sar 改编代码，训练跑步策略，并在 MuJoCo 中测试航向修正。</p>
-              <a href="https://github.com/C1801SYQ/g1_running" class="text-link">g1_running ↗</a>
-              <p class="credit">仅展示 G1 视觉画面 · <a href="https://github.com/C1801SYQ/g1_running/tree/b451ec586167df51e326a4cc7fe4bbf7a7c92129/vision">图源</a> · <a href="media/g1-license.txt">Apache 2.0</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="media/g1-simulation.png">
-                <img src="media/g1-simulation.png" width="1280" height="960" alt="G1 仿真看板中的赛道检测、白色像素掩膜与深度图" loading="lazy">
-              </a>
-              <figcaption>
-                <span class="choices">
-                  <a href="media/g1-simulation.png" data-alt="G1 仿真看板中的赛道检测、白色像素掩膜与深度图" aria-current="true">仿真</a>
-                  <a href="media/g1-camera.png" data-alt="G1 视觉项目的相机原帧，地上有两条白色标线">相机原帧</a>
-                  <a href="media/g1-replay.png" data-alt="G1 标线检测的离线回放，走廊画面叠加了检测结果">离线回放</a>
-                </span>
-                <span class="sr-only" role="status"></span>
-                <a class="zoom" href="media/g1-simulation.png">放大查看 ⤢</a>
-              </figcaption>
-            </figure>
-          </div>
-        </details>
-        <details class="entry" id="SoulCompanion-AI">
-          <summary>
-            <span class="name">小予</span>
-            <span class="field">语音与手势交互</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
-          <div class="project">
-            <div class="notes">
-              <p>我在尝试让陪伴机器人用灯光和动作回应声音与手势。这里展示的是公开看板的演示模式，使用模拟数据。</p>
-              <a href="https://github.com/C1801SYQ/SoulCompanion-AI" class="text-link">SoulCompanion-AI ↗</a>
-              <p class="credit">演示看板截图 · <a href="https://github.com/C1801SYQ/SoulCompanion-AI/tree/09a9fe0cd455a810a04c48ac7226e4989266ee75/web">图源</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="media/xiaoyu-demo.png">
-                <img src="media/xiaoyu-demo.png" width="1344" height="1162" alt="小予看板上的演示数据提示和情绪趋势示例" loading="lazy">
-              </a>
-              <figcaption>
-                <a class="zoom" href="media/xiaoyu-demo.png">放大查看 ⤢</a>
-              </figcaption>
-            </figure>
-          </div>
-        </details>
-        <details class="entry" id="highway-lane-change">
-          <summary>
-            <span class="name">高速变道</span>
-            <span class="field">驾驶仿真</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
-          <div class="project">
-            <div class="notes">
-              <p>车道关闭，或者前车突然刹车时，策略会怎样选择？我在高速公路仿真环境中对比 DQN 和 PPO。图中是训练期间的奖励曲线。</p>
-              <a href="https://github.com/C1801SYQ/highway-lane-change" class="text-link">highway-lane-change ↗</a>
-              <p class="credit">仿真训练曲线 · <a href="https://github.com/C1801SYQ/highway-lane-change/blob/d009f882c71faf0e41f2514bd2443c959b595eab/figures_clean/training_curves_balanced_clean.png">图源</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="media/lane-training.png">
-                <img src="media/lane-training.png" width="2370" height="1469" alt="高速公路仿真中均衡奖励设置下的 DQN 与 PPO 回合奖励曲线" loading="lazy">
-              </a>
-              <figcaption>
-                <a class="zoom" href="media/lane-training.png">放大查看 ⤢</a>
-              </figcaption>
-            </figure>
-          </div>
-        </details>
+        <details class="entry" id="idea2"><summary><span class="entry-number">01</span><span class="name">Robot Design Studio</span><span class="field">参数化建模</span><span class="cross" aria-hidden="true"></span></summary><div class="project"><div class="notes"><p>我构建了一个离线工作台，把中文描述转成参数化机器人模型。可以调整连杆，在七个步骤中完成机械臂装配，再导出 STEP、URDF 或 SDF。</p><a href="https://github.com/C1801SYQ/idea2" class="text-link">打开 idea2 ↗</a><p class="credit">Robot Design Studio 截图 · <a href="https://github.com/C1801SYQ/idea2/tree/2210fa865d71c7a9e6d6e25d5b323d12a8477e6c/examples">图源</a></p></div><figure><a class="enlarge" href="workbench.png"><img src="workbench.png" width="2592" height="1500" alt="Robot Design Studio 显示二连杆机械臂装配、关节尺寸与零件清单" loading="lazy"></a><figcaption><span class="choices"><a href="workbench.png" data-alt="Robot Design Studio 显示二连杆机械臂装配、关节尺寸与零件清单" aria-current="true">装配</a><a href="media/bent.png" data-alt="Robot Design Studio 中机械臂在肘部弯曲">弯曲机械臂</a><a href="media/exploded.png" data-alt="Robot Design Studio 将连杆与关节分解显示">分解视图</a></span><span class="sr-only" role="status"></span><a class="zoom" href="workbench.png">放大 ↗</a></figcaption></figure></div></details>
+        <details class="entry" id="g1_running"><summary><span class="entry-number">02</span><span class="name">G1、H2 与 Go2</span><span class="field">运动训练</span><span class="cross" aria-hidden="true"></span></summary><div class="project"><div class="notes"><p>我研究 G1 和 H2 人形机器人的双足运动，也研究 Go2 四足机器人的运动。在 G1 项目中，我基于 Zolkin1/robot_rl 与 fan-ziqi/rl_sar 适配代码，训练跑步策略，并在 MuJoCo 中测试转向。</p><a href="https://github.com/C1801SYQ/g1_running" class="text-link">打开 g1_running ↗</a><p class="credit">G1 视觉界面 · <a href="https://github.com/C1801SYQ/g1_running/tree/b451ec586167df51e326a4cc7fe4bbf7a7c92129/vision">图源</a> · <a href="media/g1-license.txt">Apache 2.0</a></p></div><figure><a class="enlarge" href="media/g1-simulation.png"><img src="media/g1-simulation.png" width="1280" height="960" alt="G1 仿真界面中的赛道检测、白色像素掩膜与深度图" loading="lazy"></a><figcaption><span class="choices"><a href="media/g1-simulation.png" data-alt="G1 仿真界面中的赛道检测、白色像素掩膜与深度图" aria-current="true">仿真</a><a href="media/g1-camera.png" data-alt="G1 视觉项目相机原帧中的两条白色地面标线">相机原帧</a><a href="media/g1-replay.png" data-alt="G1 标线检测离线回放，在走廊画面上叠加检测结果">离线回放</a></span><span class="sr-only" role="status"></span><a class="zoom" href="media/g1-simulation.png">放大 ↗</a></figcaption></figure></div></details>
+        <details class="entry" id="SoulCompanion-AI"><summary><span class="entry-number">03</span><span class="name">Soul Companion</span><span class="field">语音与手势交互</span><span class="cross" aria-hidden="true"></span></summary><div class="project"><div class="notes"><p>我在测试陪伴机器人原型如何通过灯光与动作回应语音和手势。这里展示的是公开演示中的模拟数据。</p><a href="https://github.com/C1801SYQ/SoulCompanion-AI" class="text-link">打开 SoulCompanion-AI ↗</a><p class="credit">公开演示看板 · <a href="https://github.com/C1801SYQ/SoulCompanion-AI/tree/09a9fe0cd455a810a04c48ac7226e4989266ee75/web">图源</a></p></div><figure><a class="enlarge" href="media/xiaoyu-demo.png"><img src="media/xiaoyu-demo.png" width="1344" height="1162" alt="Soul Companion 看板显示示例情绪趋势与演示数据提示" loading="lazy"></a><figcaption><a class="zoom" href="media/xiaoyu-demo.png">放大 ↗</a></figcaption></figure></div></details>
+        <details class="entry" id="highway-lane-change"><summary><span class="entry-number">04</span><span class="name">Lane changes</span><span class="field">高速公路仿真</span><span class="cross" aria-hidden="true"></span></summary><div class="project"><div class="notes"><p>当车道关闭或前车突然刹车时，策略会怎样选择？我在高速公路仿真环境中比较 DQN 与 PPO，图中是训练期间的奖励曲线。</p><a href="https://github.com/C1801SYQ/highway-lane-change" class="text-link">打开 highway-lane-change ↗</a><p class="credit">仿真训练结果 · <a href="https://github.com/C1801SYQ/highway-lane-change/blob/d009f882c71faf0e41f2514bd2443c959b595eab/figures_clean/training_curves_balanced_clean.png">图源</a></p></div><figure><a class="enlarge" href="media/lane-training.png"><img src="media/lane-training.png" width="2370" height="1469" alt="平衡奖励设置下高速公路仿真的 DQN 与 PPO 回合奖励曲线" loading="lazy"></a><figcaption><a class="zoom" href="media/lane-training.png">放大 ↗</a></figcaption></figure></div></details>
       </div>
-      <details class="ros">
-        <summary>ROS 开源贡献</summary>
-        <a href="https://github.com/ros-visualization/rqt_bag/pull/258">rqt_bag #258</a>
-        <a href="https://github.com/ros-perception/perception_pcl/pull/563">perception_pcl #563</a>
-        <a href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">nmea_navsat_driver #201</a>
-      </details>
+      <details class="ros"><summary>ROS 开源贡献</summary><a href="https://github.com/ros-visualization/rqt_bag/pull/258">rqt_bag #258</a><a href="https://github.com/ros-perception/perception_pcl/pull/563">perception_pcl #563</a><a href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">nmea_navsat_driver #201</a></details>
     </section>
+
+    <section id="motion" class="section motion-section" tabindex="-1" aria-labelledby="motion-title"><div class="section-head"><p class="eyebrow">03 / 运动</p><div><h2 id="motion-title">运动 / 视频</h2><p>两段记录，尽量保持镜头所见。</p></div></div><div class="video-grid"><article class="video-card"><div class="video-frame"><span class="video-index">01</span><video controls muted playsinline preload="metadata" poster="media/motion-simulation-poster.jpg" aria-label="展示平地行走与上楼梯的人形机器人仿真"><source src="media/motion-simulation.mp4" type="video/mp4"><p>视频无法播放。<a href="media/motion-simulation.mp4">打开视频</a>。</p></video></div><div class="video-card-copy"><h3>人形机器人上楼梯仿真</h3><p>双视角仿真记录，展示人形机器人在平地行走并登上台阶。这是仿真画面，不是硬件测试。</p><ul class="video-meta"><li>类型 / 仿真</li><li>45.16 秒 · 源视频 1280 × 720</li></ul></div></article><article class="video-card"><div class="video-frame"><span class="video-index">02</span><video controls muted playsinline preload="metadata" poster="media/quadruped-field-poster.jpg" aria-label="四足机器人原型在地砖上移动的现场记录"><source src="media/quadruped-field.mp4" type="video/mp4"><p>视频无法播放。<a href="media/quadruped-field.mp4">打开视频</a>。</p></video></div><div class="video-card-copy"><h3>四足机器人地面运行</h3><p>竖屏现场记录，四足机器人原型在地砖上移动。这是现场演示，不代表性能结论。</p><ul class="video-meta"><li>类型 / 现场演示</li><li>23.17 秒 · 源视频 540 × 960</li></ul></div></article></div><p class="media-note">视频由 C1801SYQ 提供并授权用于本作品集。原始文件保留在仓库之外，站点文件为压缩后的 H.264 MP4，并提供 poster、静音播放、原生控件和文字降级提示。</p></section>
+
+    <section id="notes" class="section notes-section" tabindex="-1" aria-labelledby="notes-title"><div class="section-head"><p class="eyebrow">04 / 笔记</p><div><h2 id="notes-title">保持循环开放。</h2><p>阅读代码、观看记录，或开始交流。</p></div></div><div class="contact-grid"><p class="contact-lede">作品集保持克制。每个项目都链接到源代码，每段视频都明确区分仿真与现场记录。</p><div class="contact-links"><a href="https://github.com/C1801SYQ">GitHub 主页 ↗</a><a href="mailto:2542199270@qq.com">联系 C1801SYQ ↗</a><a href="./" lang="en">Read the English version ↗</a></div></div></section>
   </main>
-  <footer>
-    <a href="https://github.com/C1801SYQ">C1801SYQ · GitHub ↗</a>
-    <a href="#about">回到顶部 ↑</a>
-  </footer>
-  <dialog aria-describedby="caption" aria-label="图片查看器">
-    <form method="dialog">
-      <a id="original">打开原图 ↗</a>
-      <button autofocus>关闭 ×</button>
-    </form>
-    <div class="stage"></div>
-    <p id="caption" aria-live="polite"></p>
-  </dialog>
+  <footer><span>C1801SYQ · 机器人与运动控制</span><a href="#about">回到顶部 ↑</a></footer>
+  <dialog aria-describedby="caption" aria-label="图片查看器"><form method="dialog"><a id="original">打开原图 ↗</a><button autofocus>关闭 ×</button></form><div class="stage"></div><p id="caption" aria-live="polite"></p></dialog>
 </body>
 </html>

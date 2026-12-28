@@ -1,177 +1,112 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C1801SYQ · Robotics and motion control</title>
-  <meta name="description" content="I build robot design tools and study locomotion for G1, H2 and Go2. My projects include Robot Design Studio and Soul Companion.">
+  <meta name="description" content="C1801SYQ builds robot design tools and studies motion control across G1, H2 and Go2, with real project footage and open work.">
   <link rel="canonical" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="en" href="https://c1801syq.github.io/">
   <link rel="alternate" hreflang="zh-Hans" href="https://c1801syq.github.io/zh.html">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="portfolio.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="portfolio.js?v=8" defer></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
-  <header>
-    <a class="brand" href="#about" aria-label="C1801SYQ"><span aria-hidden="true"></span></a>
-    <nav aria-label="Chapters">
-      <a href="#about" aria-current="location">About</a>
-      <a href="#work">Projects</a>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="site-header">
+    <a class="brand" href="#about" aria-label="C1801SYQ"><span aria-hidden="true"></span><b>C1801SYQ</b></a>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="Chapters">
+      <p class="nav-label"><span>INDEX</span><span>01—04</span></p>
+      <a href="#about" aria-current="location"><span>01</span><strong>About</strong></a>
+      <a href="#work"><span>02</span><strong>Work</strong></a>
+      <a href="#motion"><span>03</span><strong>Motion / Video</strong></a>
+      <a href="#notes"><span>04</span><strong>Notes / Contact</strong></a>
     </nav>
     <div class="tools">
       <a href="https://github.com/C1801SYQ">GitHub ↗</a>
       <a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
-      <button hidden id="theme" type="button" aria-label="Dark mode" title="Switch theme"><span></span></button>
-      <button id="motion" hidden type="button" aria-pressed="false" aria-label="Static view" title="Static view"><span></span></button>
+      <button id="theme" type="button" aria-label="Dark mode" title="Switch theme"><span></span></button>
+      <button id="motion-toggle" type="button" aria-pressed="false" aria-label="Static view" title="Reduce motion"><span></span></button>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav" aria-label="Open menu">Menu</button>
     </div>
   </header>
+
   <main>
-    <section id="about" aria-labelledby="title">
-      <div class="still">
-        <img src="media/canadarm.jpg" width="4928" height="3280" fetchpriority="high" alt="NASA photograph of Canadarm2 above Earth’s horizon">
-      </div>
-      <div class="intro">
-        <h1 id="title">C1801SYQ</h1>
-        <div class="focus">
-          <p class="kicker">Robotics &amp; reinforcement learning</p>
-          <p class="bio">I build robot design tools and study motion control. How does changing one joint affect a robot’s stride?</p>
+    <section id="about" class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">01 / About · Robotics &amp; reinforcement learning</p>
+        <h1 id="title">Motion,<br><em>made legible.</em></h1>
+        <p class="bio">I build robot design tools and study motion control. How does changing one joint affect a robot’s stride?</p>
+        <div class="hero-links">
+          <a class="button-link" href="#work">Explore the work <span aria-hidden="true">↓</span></a>
+          <span class="availability">G1 · H2 · Go2</span>
         </div>
-        <a class="discover" href="#work">See projects <span aria-hidden="true">↓</span></a>
+      <div class="ambient-control"><span class="ambient-label"><span class="ambient-dot" aria-hidden="true"></span><span>Stage ambience · 25 s</span></span><audio controls loop preload="metadata" aria-label="Play stage ambience"><source src="media/stage-ambience.mp3" type="audio/mpeg"><p>Audio unavailable. <a href="media/stage-ambience.mp3">Open the ambience</a>.</p></audio></div>
       </div>
-      <a class="photo" href="https://commons.wikimedia.org/wiki/File:ISS-44_Canadarm2.jpg">
-        <span>Reference photo · Canadarm2</span>
-        <span>NASA · ISS044-E-098918 ↗</span>
-      </a>
+      <figure class="hero-media">
+        <div class="media-topline"><span>01 / MOTION CAPTURE</span><span>SIMULATION</span></div>
+        <video class="hero-video" controls muted playsinline preload="metadata" poster="media/motion-simulation-poster.jpg" aria-label="Humanoid robot simulation showing level walking and stair climbing">
+          <source src="media/motion-simulation.mp4" type="video/mp4">
+          <p>Video unavailable. <a href="media/motion-simulation.mp4">Open the motion capture</a>.</p>
+        </video>
+        <figcaption><span>Humanoid locomotion study · simulated</span><span>45.16 s · 1280 × 720</span></figcaption>
+      </figure>
     </section>
 
-    <section id="work" tabindex="-1" aria-labelledby="work-title">
-      <div class="index">
-        <h2 id="work-title">Selected work</h2>
-        <p>Select a project for images and code.</p>
+    <section id="work" class="section work-section" tabindex="-1" aria-labelledby="work-title">
+      <div class="section-head">
+        <p class="eyebrow">02 / Work</p>
+        <div><h2 id="work-title">Selected work</h2><p>Tools, policies and prototypes that make robot behavior inspectable.</p></div>
       </div>
       <div class="entries">
         <details class="entry" id="idea2">
-          <summary>
-            <span class="name">Robot Design Studio</span>
-            <span class="field">Parametric modeling</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
+          <summary><span class="entry-number">01</span><span class="name">Robot Design Studio</span><span class="field">Parametric modeling</span><span class="cross" aria-hidden="true"></span></summary>
           <div class="project">
-            <div class="notes">
-              <p>I built an offline workbench that turns a description in Chinese into a parametric model. You can adjust the links, assemble the arm in seven steps and export it to STEP, URDF or SDF.</p>
-              <a href="https://github.com/C1801SYQ/idea2" class="text-link">idea2 ↗</a>
-              <p class="credit">Robot Design Studio screenshots · <a href="https://github.com/C1801SYQ/idea2/tree/2210fa865d71c7a9e6d6e25d5b323d12a8477e6c/examples">Source</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="workbench.png">
-                <img src="workbench.png" width="2592" height="1500" alt="Robot Design Studio shows the assembled two-link arm, joint dimensions and parts list" loading="lazy">
-              </a>
-              <figcaption>
-                <span class="choices">
-                  <a href="workbench.png" data-alt="Robot Design Studio shows the assembled two-link arm, joint dimensions and parts list" aria-current="true">Assembled</a>
-                  <a href="media/bent.png" data-alt="The arm bends at the elbow in Robot Design Studio">Bent arm</a>
-                  <a href="media/exploded.png" data-alt="Robot Design Studio separates the links and joints in an exploded view">Exploded</a>
-                </span>
-                <span class="sr-only" role="status"></span>
-                <a class="zoom" href="workbench.png">Enlarge ⤢</a>
-              </figcaption>
-            </figure>
+            <div class="notes"><p>I built an offline workbench that turns a description in Chinese into a parametric model. Adjust the links, assemble the arm in seven steps and export STEP, URDF or SDF.</p><a href="https://github.com/C1801SYQ/idea2" class="text-link">Open idea2 ↗</a><p class="credit">Screenshots from Robot Design Studio · <a href="https://github.com/C1801SYQ/idea2/tree/2210fa865d71c7a9e6d6e25d5b323d12a8477e6c/examples">source</a></p></div>
+            <figure><a class="enlarge" href="workbench.png"><img src="workbench.png" width="2592" height="1500" alt="Robot Design Studio shows an assembled two-link arm, joint dimensions and a parts list" loading="lazy"></a><figcaption><span class="choices"><a href="workbench.png" data-alt="Robot Design Studio shows an assembled two-link arm, joint dimensions and a parts list" aria-current="true">Assembled</a><a href="media/bent.png" data-alt="The arm bends at the elbow in Robot Design Studio">Bent arm</a><a href="media/exploded.png" data-alt="Robot Design Studio separates the links and joints in an exploded view">Exploded</a></span><span class="sr-only" role="status"></span><a class="zoom" href="workbench.png">Enlarge ↗</a></figcaption></figure>
           </div>
         </details>
         <details class="entry" id="g1_running">
-          <summary>
-            <span class="name">G1, H2 &amp; Go2</span>
-            <span class="field">Locomotion training</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
+          <summary><span class="entry-number">02</span><span class="name">G1, H2 &amp; Go2</span><span class="field">Locomotion training</span><span class="cross" aria-hidden="true"></span></summary>
           <div class="project">
-            <div class="notes">
-              <p>I work on bipedal locomotion for the G1 and H2 humanoids and quadrupedal locomotion for Go2. For G1, I adapted Zolkin1/robot_rl and fan-ziqi/rl_sar to train a running policy and test steering in MuJoCo.</p>
-              <a href="https://github.com/C1801SYQ/g1_running" class="text-link">g1_running ↗</a>
-              <p class="credit">G1 vision only · <a href="https://github.com/C1801SYQ/g1_running/tree/b451ec586167df51e326a4cc7fe4bbf7a7c92129/vision">Source</a> · <a href="media/g1-license.txt">Apache 2.0</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="media/g1-simulation.png">
-                <img src="media/g1-simulation.png" width="1280" height="960" alt="G1 simulation showing lane detection, a white pixel mask and depth" loading="lazy">
-              </a>
-              <figcaption>
-                <span class="choices">
-                  <a href="media/g1-simulation.png" data-alt="G1 simulation showing lane detection, a white pixel mask and depth" aria-current="true">Simulation</a>
-                  <a href="media/g1-camera.png" data-alt="A camera frame of two white floor markings from the G1 vision project">Camera frame</a>
-                  <a href="media/g1-replay.png" data-alt="Offline replay of G1 lane detection over the recorded corridor image">Offline replay</a>
-                </span>
-                <span class="sr-only" role="status"></span>
-                <a class="zoom" href="media/g1-simulation.png">Enlarge ⤢</a>
-              </figcaption>
-            </figure>
+            <div class="notes"><p>I work on bipedal locomotion for the G1 and H2 humanoids and quadrupedal locomotion for Go2. For G1, I adapted Zolkin1/robot_rl and fan-ziqi/rl_sar to train a running policy and test steering in MuJoCo.</p><a href="https://github.com/C1801SYQ/g1_running" class="text-link">Open g1_running ↗</a><p class="credit">G1 vision interface · <a href="https://github.com/C1801SYQ/g1_running/tree/b451ec586167df51e326a4cc7fe4bbf7a7c92129/vision">source</a> · <a href="media/g1-license.txt">Apache 2.0</a></p></div>
+            <figure><a class="enlarge" href="media/g1-simulation.png"><img src="media/g1-simulation.png" width="1280" height="960" alt="G1 simulation showing lane detection, a white pixel mask and depth" loading="lazy"></a><figcaption><span class="choices"><a href="media/g1-simulation.png" data-alt="G1 simulation showing lane detection, a white pixel mask and depth" aria-current="true">Simulation</a><a href="media/g1-camera.png" data-alt="A camera frame of two white floor markings from the G1 vision project">Camera frame</a><a href="media/g1-replay.png" data-alt="Offline replay of G1 lane detection over a recorded corridor image">Offline replay</a></span><span class="sr-only" role="status"></span><a class="zoom" href="media/g1-simulation.png">Enlarge ↗</a></figcaption></figure>
           </div>
         </details>
         <details class="entry" id="SoulCompanion-AI">
-          <summary>
-            <span class="name">Soul Companion</span>
-            <span class="field">Voice and gesture interaction</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
+          <summary><span class="entry-number">03</span><span class="name">Soul Companion</span><span class="field">Voice and gesture interaction</span><span class="cross" aria-hidden="true"></span></summary>
           <div class="project">
-            <div class="notes">
-              <p>I’m testing how a companion robot prototype can respond to voices and gestures with light and movement. The dashboard shows simulated data from the public demo.</p>
-              <a href="https://github.com/C1801SYQ/SoulCompanion-AI" class="text-link">SoulCompanion-AI ↗</a>
-              <p class="credit">Soul Companion demo · <a href="https://github.com/C1801SYQ/SoulCompanion-AI/tree/09a9fe0cd455a810a04c48ac7226e4989266ee75/web">Source</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="media/xiaoyu-demo.png">
-                <img src="media/xiaoyu-demo.png" width="1344" height="1162" alt="Soul Companion dashboard showing the built-in demo data warning and example emotion trends" loading="lazy">
-              </a>
-              <figcaption>
-                <a class="zoom" href="media/xiaoyu-demo.png">Enlarge ⤢</a>
-              </figcaption>
-            </figure>
+            <div class="notes"><p>I’m testing how a companion robot prototype can respond to voices and gestures with light and movement. The dashboard shows simulated data from the public demo.</p><a href="https://github.com/C1801SYQ/SoulCompanion-AI" class="text-link">Open SoulCompanion-AI ↗</a><p class="credit">Public demo dashboard · <a href="https://github.com/C1801SYQ/SoulCompanion-AI/tree/09a9fe0cd455a810a04c48ac7226e4989266ee75/web">source</a></p></div>
+            <figure><a class="enlarge" href="media/xiaoyu-demo.png"><img src="media/xiaoyu-demo.png" width="1344" height="1162" alt="Soul Companion dashboard showing example emotion trends and a demo data notice" loading="lazy"></a><figcaption><a class="zoom" href="media/xiaoyu-demo.png">Enlarge ↗</a></figcaption></figure>
           </div>
         </details>
         <details class="entry" id="highway-lane-change">
-          <summary>
-            <span class="name">Lane changes</span>
-            <span class="field">Highway simulation</span>
-            <span class="cross" aria-hidden="true"></span>
-          </summary>
+          <summary><span class="entry-number">04</span><span class="name">Lane changes</span><span class="field">Highway simulation</span><span class="cross" aria-hidden="true"></span></summary>
           <div class="project">
-            <div class="notes">
-              <p>What changes when a lane closes or the car ahead brakes suddenly? I compare DQN and PPO in simulated highway traffic. The plot shows rewards during training.</p>
-              <a href="https://github.com/C1801SYQ/highway-lane-change" class="text-link">highway-lane-change ↗</a>
-              <p class="credit">Simulation results · <a href="https://github.com/C1801SYQ/highway-lane-change/blob/d009f882c71faf0e41f2514bd2443c959b595eab/figures_clean/training_curves_balanced_clean.png">Source</a></p>
-            </div>
-            <figure>
-              <a class="enlarge" href="media/lane-training.png">
-                <img src="media/lane-training.png" width="2370" height="1469" alt="DQN and PPO episode reward curves from the highway simulation with balanced rewards" loading="lazy">
-              </a>
-              <figcaption>
-                <a class="zoom" href="media/lane-training.png">Enlarge ⤢</a>
-              </figcaption>
-            </figure>
+            <div class="notes"><p>What changes when a lane closes or the car ahead brakes suddenly? I compare DQN and PPO in simulated highway traffic. The plot shows rewards during training.</p><a href="https://github.com/C1801SYQ/highway-lane-change" class="text-link">Open highway-lane-change ↗</a><p class="credit">Simulation results · <a href="https://github.com/C1801SYQ/highway-lane-change/blob/d009f882c71faf0e41f2514bd2443c959b595eab/figures_clean/training_curves_balanced_clean.png">source</a></p></div>
+            <figure><a class="enlarge" href="media/lane-training.png"><img src="media/lane-training.png" width="2370" height="1469" alt="DQN and PPO episode reward curves from a highway simulation with balanced rewards" loading="lazy"></a><figcaption><a class="zoom" href="media/lane-training.png">Enlarge ↗</a></figcaption></figure>
           </div>
         </details>
       </div>
-      <details class="ros">
-        <summary>ROS contributions</summary>
-        <a href="https://github.com/ros-visualization/rqt_bag/pull/258">rqt_bag #258</a>
-        <a href="https://github.com/ros-perception/perception_pcl/pull/563">perception_pcl #563</a>
-        <a href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">nmea_navsat_driver #201</a>
-      </details>
+      <details class="ros"><summary>ROS contributions</summary><a href="https://github.com/ros-visualization/rqt_bag/pull/258">rqt_bag #258</a><a href="https://github.com/ros-perception/perception_pcl/pull/563">perception_pcl #563</a><a href="https://github.com/ros-drivers/nmea_navsat_driver/pull/201">nmea_navsat_driver #201</a></details>
+    </section>
+
+    <section id="motion" class="section motion-section" tabindex="-1" aria-labelledby="motion-title">
+      <div class="section-head"><p class="eyebrow">03 / Motion</p><div><h2 id="motion-title">Motion / Video</h2><p>Two recordings, kept close to what the camera saw.</p></div></div>
+      <div class="video-grid">
+        <article class="video-card"><div class="video-frame"><span class="video-index">01</span><video controls muted playsinline preload="metadata" poster="media/motion-simulation-poster.jpg" aria-label="Humanoid robot simulation showing level walking and stair climbing"><source src="media/motion-simulation.mp4" type="video/mp4"><p>Video unavailable. <a href="media/motion-simulation.mp4">Open the video</a>.</p></video></div><div class="video-card-copy"><h3>Humanoid stair simulation</h3><p>A split-view simulation capture of a humanoid moving on level ground and climbing steps. This is a simulation recording, not a hardware test.</p><ul class="video-meta"><li>TYPE / Simulation</li><li>45.16 s · 1280 × 720 source</li></ul></div></article>
+        <article class="video-card"><div class="video-frame"><span class="video-index">02</span><video controls muted playsinline preload="metadata" poster="media/quadruped-field-poster.jpg" aria-label="Quadruped robot prototype moving across a tiled floor"><source src="media/quadruped-field.mp4" type="video/mp4"><p>Video unavailable. <a href="media/quadruped-field.mp4">Open the video</a>.</p></video></div><div class="video-card-copy"><h3>Quadruped floor run</h3><p>A vertical on-site capture of a quadruped prototype moving across a tiled floor. The footage is a field demonstration and makes no performance claim.</p><ul class="video-meta"><li>TYPE / Field demonstration</li><li>23.17 s · 540 × 960 source</li></ul></div></article>
+      </div>
+      <p class="media-note">Footage supplied by C1801SYQ for this portfolio. Originals remain outside the repository. The site copies are compressed H.264 MP4 files with poster frames, muted playback, native controls and a text fallback.</p>
+    </section>
+
+    <section id="notes" class="section notes-section" tabindex="-1" aria-labelledby="notes-title">
+      <div class="section-head"><p class="eyebrow">04 / Notes</p><div><h2 id="notes-title">Keep the loop open.</h2><p>Read the code, watch the capture, or start a conversation.</p></div></div>
+      <div class="contact-grid"><p class="contact-lede">The portfolio stays small on purpose. Each project links to its source, and each video carries a clear distinction between simulation and field footage.</p><div class="contact-links"><a href="https://github.com/C1801SYQ">GitHub profile ↗</a><a href="mailto:2542199270@qq.com">Email C1801SYQ ↗</a><a href="zh.html" lang="zh-Hans">阅读中文版本 ↗</a></div></div>
     </section>
   </main>
-  <footer>
-    <a href="https://github.com/C1801SYQ">C1801SYQ · GitHub ↗</a>
-    <a href="#about">Back to top ↑</a>
-  </footer>
-  <dialog aria-describedby="caption" aria-label="Image viewer">
-    <form method="dialog">
-      <a id="original">Open original ↗</a>
-      <button autofocus>Close ×</button>
-    </form>
-    <div class="stage"></div>
-    <p id="caption" aria-live="polite"></p>
-  </dialog>
+  <footer><span>C1801SYQ · Robotics and motion control</span><a href="#about">Back to top ↑</a></footer>
+  <dialog aria-describedby="caption" aria-label="Image viewer"><form method="dialog"><a id="original">Open original ↗</a><button autofocus>Close ×</button></form><div class="stage"></div><p id="caption" aria-live="polite"></p></dialog>
 </body>
 </html>

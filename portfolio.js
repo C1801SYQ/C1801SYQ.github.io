@@ -1,87 +1,98 @@
 const root = document.documentElement
+root.classList.replace('no-js', 'js')
 const theme = document.querySelector('#theme')
-const motion = document.querySelector('#motion')
+const motionToggle = document.querySelector('#motion-toggle')
+const menuToggle = document.querySelector('#menu-toggle')
+const chapterNav = document.querySelector('#chapter-nav')
 const dark = matchMedia('(prefers-color-scheme: dark)')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
 function saved(key) {
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
+  try { return localStorage.getItem(key) } catch { return null }
 }
-
 function remember(key, value) {
-  try {
-    localStorage.setItem(key, value)
-  } catch {
-    // The current page still works when storage is disabled.
-  }
+  try { localStorage.setItem(key, value) } catch { /* The page still works without storage. */ }
 }
-
+let preference = saved('portfolio-theme')
+if (preference !== 'dark' && preference !== 'light') preference = 'dark'
 function showTheme() {
   const name = preference || (dark.matches ? 'dark' : 'light')
   root.dataset.theme = name
-  theme.setAttribute('aria-pressed', String(name === 'dark'))
+  theme?.setAttribute('aria-pressed', String(name === 'dark'))
 }
-
-let preference = saved('portfolio-theme')
-if (preference !== 'dark' && preference !== 'light') preference = null
-theme.addEventListener('click', () => {
+theme?.addEventListener('click', () => {
   preference = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark'
   showTheme()
   remember('portfolio-theme', preference)
 })
 dark.addEventListener('change', showTheme)
 showTheme()
-theme.hidden = false
 
 let still = saved('portfolio-static') === 'true'
-function showMotion() {
-  motion.hidden = reduced.matches
-  motion.setAttribute('aria-pressed', String(still))
+autoMotion()
+function autoMotion() {
+  motionToggle?.setAttribute('aria-pressed', String(still))
+  motionToggle && (motionToggle.hidden = reduced.matches)
   root.classList.toggle('moving', !still && !reduced.matches)
 }
-motion.addEventListener('click', () => {
+motionToggle?.addEventListener('click', () => {
   still = !still
-  showMotion()
+  autoMotion()
   remember('portfolio-static', String(still))
 })
-reduced.addEventListener('change', showMotion)
-showMotion()
+reduced.addEventListener('change', autoMotion)
 
-const chapters = document.querySelectorAll('nav a')
-const projects = document.querySelector('#work')
+function closeMenu() {
+  if (!chapterNav || !menuToggle) return
+  chapterNav.classList.remove('is-open')
+  menuToggle.setAttribute('aria-expanded', 'false')
+  menuToggle.setAttribute('aria-label', document.documentElement.lang === 'zh-Hans' ? '打开菜单' : 'Open menu')
+}
+menuToggle?.addEventListener('click', () => {
+  const open = chapterNav.classList.toggle('is-open')
+  menuToggle.setAttribute('aria-expanded', String(open))
+  menuToggle.setAttribute('aria-label', open ? (document.documentElement.lang === 'zh-Hans' ? '关闭菜单' : 'Close menu') : (document.documentElement.lang === 'zh-Hans' ? '打开菜单' : 'Open menu'))
+})
+chapterNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu))
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu() })
+
+const chapters = Array.from(document.querySelectorAll('.chapter-nav a'))
+const chapterSections = chapters.map(link => document.querySelector(link.hash)).filter(Boolean)
 let activeChapter
-function markChapter() {
-  const halfway = projects.getBoundingClientRect().top <= window.innerHeight / 2
-  const next = halfway ? '#work' : '#about'
+function markChapter(id) {
+  const next = id || '#about'
   if (activeChapter === next) return
   activeChapter = next
-  for (const link of chapters) {
+  chapters.forEach(link => {
     if (link.hash === next) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
-  }
+  })
 }
-window.addEventListener('scroll', markChapter, { passive: true })
-window.addEventListener('resize', markChapter)
-markChapter()
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+    if (visible) markChapter(`#${visible.target.id}`)
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: [0, .2, .6] })
+  chapterSections.forEach(section => observer.observe(section))
+} else {
+  const update = () => {
+    const current = chapterSections.reduce((best, section) => section.getBoundingClientRect().top <= window.innerHeight * .45 ? section : best, chapterSections[0])
+    markChapter(current ? `#${current.id}` : '#about')
+  }
+  window.addEventListener('scroll', update, { passive: true })
+  window.addEventListener('resize', update)
+  update()
+}
+markChapter('#about')
 
 const viewer = document.querySelector('dialog')
-const original = viewer.querySelector('#original')
-const stage = viewer.querySelector('.stage')
-const caption = viewer.querySelector('#caption')
-
-// Keep ordinary links for new tabs and browsers without a modal viewer.
-function plainClick(event) {
-  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-}
-
-// Fade the previous capture only once the new one has loaded.
+const original = viewer?.querySelector('#original')
+const stage = viewer?.querySelector('.stage')
+const caption = viewer?.querySelector('#caption')
+function plainClick(event) { return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey }
 function switchImage(image, src) {
-  if (image.src === src) return
-  image.parentElement.querySelector('.previous')?.remove()
+  if (!image || image.src === src) return
+  image.parentElement?.querySelector('.previous')?.remove()
   const previous = image.cloneNode()
   previous.className = 'previous'
   previous.alt = ''
@@ -95,71 +106,65 @@ function switchImage(image, src) {
   image.src = src
 }
 
+for (const video of document.querySelectorAll('video')) {
+  video.addEventListener('error', () => {
+    const fallback = video.closest('.video-frame, .hero-media')?.querySelector('.video-error')
+    if (fallback) fallback.hidden = false
+  })
+}
+
 for (const figure of document.querySelectorAll('.project figure')) {
   const image = figure.querySelector('img')
   const links = figure.querySelectorAll('.enlarge, .zoom')
   const picker = figure.querySelector('.choices')
   const choices = Array.from(figure.querySelectorAll('.choices a'))
   const status = figure.querySelector('[role="status"]')
-
   function select(choice) {
-    for (const other of choices) other.removeAttribute('aria-current')
+    choices.forEach(other => other.removeAttribute('aria-current'))
     choice.setAttribute('aria-current', 'true')
     switchImage(image, choice.href)
     image.alt = choice.dataset.alt
-    for (const link of links) link.href = choice.href
-    status.textContent = image.alt
-    if (viewer.open) {
+    links.forEach(link => { link.href = choice.href })
+    if (status) status.textContent = image.alt
+    if (viewer?.open) {
       switchImage(stage.firstElementChild, choice.href)
       original.href = choice.href
       caption.textContent = image.alt
     }
   }
-
   function step(event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
     const current = choices.findIndex(link => link.hasAttribute('aria-current'))
-    const direction = event.key === 'ArrowLeft' ? -1 : 1
-    const next = choices[(current + direction + choices.length) % choices.length]
+    const next = choices[(current + (event.key === 'ArrowLeft' ? -1 : 1) + choices.length) % choices.length]
     next.focus({ preventScroll: true })
     select(next)
   }
-
-  for (const choice of choices) {
-    choice.addEventListener('click', event => {
-      if (!plainClick(event)) return
-      event.preventDefault()
-      select(choice)
-    })
-  }
+  choices.forEach(choice => choice.addEventListener('click', event => {
+    if (!plainClick(event)) return
+    event.preventDefault()
+    select(choice)
+  }))
   if (picker) figure.addEventListener('keydown', step)
-
-  for (const link of links) {
-    link.addEventListener('click', event => {
-      if (!plainClick(event) || !viewer.showModal) return
-      event.preventDefault()
-      const preview = new Image()
-      preview.alt = ''
-      preview.src = image.src
-      stage.replaceChildren(preview)
-      original.href = image.src
-      caption.textContent = image.alt
-      // Reuse the same controls so the selected view survives closing the dialog.
-      if (picker) {
-        stage.after(picker)
-        viewer.addEventListener('keydown', step)
-        viewer.addEventListener('close', () => {
-          viewer.removeEventListener('keydown', step)
-          status.before(picker)
-        }, { once: true })
-      }
-      viewer.showModal()
-    })
-  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (!plainClick(event) || !viewer?.showModal) return
+    event.preventDefault()
+    const preview = new Image()
+    preview.alt = image.alt
+    preview.src = image.src
+    stage.replaceChildren(preview)
+    original.href = image.src
+    caption.textContent = image.alt
+    if (picker) {
+      stage.after(picker)
+      viewer.addEventListener('keydown', step)
+      viewer.addEventListener('close', () => {
+        viewer.removeEventListener('keydown', step)
+        status?.before(picker)
+      }, { once: true })
+    }
+    viewer.showModal()
+  }))
 }
-
-viewer.addEventListener('click', event => {
-  if (event.target === viewer) viewer.close()
-})
+viewer?.addEventListener('click', event => { if (event.target === viewer) viewer.close() })
